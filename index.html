@@ -23,21 +23,25 @@
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap contributors'
       }).addTo(map);
-       async function loadSightings() {
-      const url = "https://api.gbif.org/v1/occurrence/search?scientificName=Capreolus%20capreolus&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=500"; 
- <!-- gbif källa med allmän bra info tar där lägger slu sina saker -->
-      const response = await fetch(url);      
-      const data = await response.json();     
+      async function loadSightings() {
+  let offset = 0;        // start at the first record
+  let done = false;      // not finished yet
 
-      for (const s of data.results) {
-        L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)   <!-- enkel loop som lägger till på kartan markers med art + tid + latitud longitud  -->
-        .bindPopup(`<b>${s.species}</b><br>${(s.eventDate
-         || "okänt datum").replaceAll("T", " ")}`);
-                                                                                              }
-          }
-      
+  while (!done && offset < 3000) {
+    const url = `https://api.gbif.org/v1/occurrence/search?scientificName=Capreolus%20capreolus&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
 
-loadSightings(); 
+    const response = await fetch(url);
+    const data = await response.json();
+
+    for (const s of data.results) {
+      L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)
+        .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
+    }
+
+    offset = offset + 300;     
+    done = data.results.length < 300;          
+  }
+}
 
 
   
