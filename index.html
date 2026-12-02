@@ -32,7 +32,7 @@
       for (const s of data.results) {
         L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)   <!-- enkel loop som lägger till på kartan markers med art + tid + latitud longitud  -->
         .bindPopup(`<b>${s.species}</b><br>${(s.eventDate
-         || "okänt datum").replace("T", " ")}`);
+         || "okänt datum").replaceAll("T", " ")}`);
                                                                                               }
           }
       
