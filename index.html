@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="icon" href="meimas.jpg">
+    <title>Stockholm Wildlife</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">  <!-- NEW -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>           <!-- NEW -->
+  </head>
+  <body>
+    <h1>Stockholm Wildlife</h1>
+    <p>Sightings, and where animals probably are.</p>
+
+    <div id="map" style="height: 500px;"></div>                                         <!-- NEW -->
+
+    <img src="meimas.jpg" alt="Meimas" width="400">
+
+    <script>     
+    
+    <!-- NEW -->
+      const map = L.map('map').setView([59.33, 18.07], 12);  // Center the map on Stockholm with a zoom level of 12
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+       async function loadSightings() {
+      const url = "https://api.gbif.org/v1/occurrence/search?scientificName=Capreolus%20capreolus&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=500";  // the URL to get the data from
+
+      const response = await fetch(url);       // send the request, wait for the answer
+      const data = await response.json();      // turn the answer into a JS object
+
+      for (const s of data.results) {
+        L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)
+        .bindPopup(`<b>${s.species}</b><br>${s.eventDate}`);
+                                                                                              }
+          }
+
+loadSightings();   // actually run it
+
+
+  
+
+    </script>
+  </body>
+</html>
