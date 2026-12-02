@@ -1,2 +1,2 @@
 # wildmap
-wildmap
+GBIF map
