@@ -10,14 +10,16 @@
   <body>
     <h1>Stockholm Fauna</h1> 
     <p>Sightings, and where animals probably are.</p> 
-    <label for="animal-select">Choose a pet:</label>
 
-    <select name="animals" id="animal-select">
-    <option value="">--Please choose an option--</option>
-    <option value="Cervus Linnaeus">Rådjur</option>
-    <option value="Vulpes vulpes">Räv</option>
+    <label for="animal-select">Choose a bird:</label>
+    <select name="animal" id="animal-select">
+      <option value="">--Please choose an option--</option>
+      <option value="Capreolus capreolus">Rådjur</option>
+      <option value="Vulpes vulpes">Räv</option>
     </select>
+    <pre id="log"></pre>
 
+  
 
 
     <div id="map" style="height: 500px;"></div>                                          <!-- karta implement -->
@@ -35,11 +37,17 @@
       async function loadSightings() {
   let offset = 0;        // start first
   let done = false;      // if if not finished
+ const logElement = document.querySelector("#log");
+    function log(text) {
+    logElement.innerText = text;
+      }
 
+    const select = document.querySelector("animal-select");
+    select.addEventListener("change", () => {
+   log(`Selection: ${select.value}`);
+});
   while (!done && offset < 3000) {
-    const species = document.getElementById("animal-select");
-    const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${species}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
-    console.log(species);
+    const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
     const response = await fetch(url);
     const data = await response.json();
     console.log("offset", offset, "got", data.results.length, "of", data.count);
