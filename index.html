@@ -64,9 +64,10 @@
         }
         offset = offset + 300;
         done = data.results.length < 300;
-        select.addEventListener("change", () => { })
-        log(`Selection: ${select.value}`);
-        loadSightings()
+    select.addEventListener("change", () => {
+      log(`Selection: ${select.value}`);
+      loadSightings()
+        });
 
 
       }
