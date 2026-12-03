@@ -28,7 +28,8 @@
   let done = false;      // not finished yet
 
   while (!done && offset < 3000) {
-    const url = `https://api.gbif.org/v1/occurrence/search?scientificName=Vulpes%20vulpes&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
+    const species = "Vulpes vulpes";
+    const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${species}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
 
     const response = await fetch(url);
     const data = await response.json();
