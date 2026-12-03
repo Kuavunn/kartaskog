@@ -14,6 +14,17 @@
     <div id="map" style="height: 500px;"></div>                                          <!-- karta implement -->
 
     <img src="meimas.jpg" alt="Meimas" width="400">
+      <label for="pet-select">Choose a pet:</label>
+
+    <select name="pets" id="pet-select">
+    <option value="">--Please choose an option--</option>
+    <option value="dog">Dog</option>
+    <option value="cat">Cat</option>
+    <option value="hamster">Hamster</option>
+    <option value="parrot">Parrot</option>
+    <option value="spider">Spider</option>
+    <option value="goldfish">Goldfish</option>
+    </select>
 
     <script>     
     
@@ -28,6 +39,7 @@
   let done = false;      // not finished yet
 
   while (!done && offset < 3000) {
+    
     const species = "Vulpes vulpes";
     const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${species}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
 
@@ -50,5 +62,8 @@
   
 
     </script>
+
+    
   </body>
 </html>
+
