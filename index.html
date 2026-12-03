@@ -33,7 +33,8 @@
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(map);
+      }
+      ).addTo(map);
 
 
 
@@ -50,9 +51,25 @@
           {return;} 
        let offset = 0;        // start first
        let done = false;     
-      while (!done && offset < 3000) {
-         }
-        }
+     while (!done && offset < 3000) {
+      const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
+      const response = await fetch(url);
+      const data = await response.json();
+      console.log("offset", offset, "got", data.results.length, "of", data.count);
+      for (const s of data.results) {
+         L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)
+          .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
+          
+          } 
+        offset = offset + 300;     
+        done = data.results.length < 300;  
+  select.addEventListener("change", ( ) => { })
+    log(`Selection: ${select.value}`);
+    loadSightings()
+
+             
+  }
+     
        
       
        
@@ -60,23 +77,6 @@
  
 
     
-     while (!done && offset < 3000) {
-      const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
-    const response = await fetch(url);
-    const data = await response.json();
-    console.log("offset", offset, "got", data.results.length, "of", data.count);
-    for (const s of data.results) {
-      L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)
-        .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
-        offset = offset + 300;     
-        done = data.results.length < 300;
-      }   
-  select.addEventListener("change"), () => {
-    log(`Selection: ${select.value}`);
-    loadSightings()
-
-             
-  }
      
     
 }
