@@ -36,18 +36,18 @@
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }
-    ).addTo(map);
+    ).addTo(map); //lägg till karta
 
 
-
+      //tar varje elemtent från queryn och hittar den 
     const logElement = document.querySelector("#log");
     function log(text) {
       logElement.innerText = text;
     }
-
+      //select blir vilket djur
     const select = document.querySelector("#animal-select");
 
-
+      //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
     async function loadSightings() {
       if (select.value === "") { return; }
       let offset = 0;        // start first
@@ -64,24 +64,14 @@
         }
         offset = offset + 300;
         done = data.results.length < 300;
+
+      }
+    }
     select.addEventListener("change", () => {
       log(`Selection: ${select.value}`);
       loadSightings()
         });
-
-
-      }
-
-
-
-
-
-
-
-
-
-
-    }
+      
 
 
 
