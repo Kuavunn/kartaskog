@@ -39,26 +39,29 @@
     ).addTo(map); //lägg till karta
 
 
-      //tar varje elemtent från queryn och hittar den 
+    //tar varje elemtent från queryn och hittar den 
     const logElement = document.querySelector("#log");
     function log(text) {
       logElement.innerText = text;
     }
-      //select blir vilket djur
+    //select blir vilket djur
     const select = document.querySelector("#animal-select");
+    const markers = L.layerGroup().addTo(map);
 
-      //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
+    //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
     async function loadSightings() {
       if (select.value === "") { return; }
       let offset = 0;        // start first
       let done = false;
+      
       while (!done && offset < 3000) {
         const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
         const response = await fetch(url);
         const data = await response.json();
         console.log("offset", offset, "got", data.results.length, "of", data.count);
         for (const s of data.results) {
-          L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(map)
+          L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(markers)
+          
             .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
 
         }
@@ -67,11 +70,14 @@
 
       }
     }
-    select.addEventListener("change", () => {
+    
+    select.addEventListener("change", () => { //
       log(`Selection: ${select.value}`);
       loadSightings()
-        });
-      
+    if (select.value === "") { return; }
+    markers.clearLayers();
+    });
+
 
 
 
