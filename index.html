@@ -51,6 +51,7 @@
     //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
     async function loadSightings() {
       if (select.value === "") { return; }
+      markers.clearLayers();
       let offset = 0;        // start first
       let done = false;
       
@@ -74,8 +75,9 @@
     select.addEventListener("change", () => { //
       log(`Selection: ${select.value}`);
       loadSightings()
-    if (select.value === "") { return; }
+    if (select.value === "") { return; } // if there is no animal remove the layers 
     markers.clearLayers();
+    // why does this not work as intended? 
     });
 
 
