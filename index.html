@@ -60,17 +60,14 @@
         const response = await fetch(url);
         const data = await response.json();
         console.log("offset", offset, "got", data.results.length, "of", data.count);
-        if (select.value === aura) {
-          L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(markers)
-          
-            .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
-
-        }
+        if (aura == select.value) {
           for (const s of data.results) {
           L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(markers)
             .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
-
         }
+        
+      }
+      
         offset = offset + 300;
         done = data.results.length < 300;
 
