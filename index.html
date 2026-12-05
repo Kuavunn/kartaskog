@@ -54,7 +54,7 @@
       markers.clearLayers();
       let offset = 0;        // start first
       let done = false;
-      
+    
       while (!done && offset < 3000) {
         const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
         const response = await fetch(url);
@@ -73,6 +73,7 @@
     }
     
     select.addEventListener("change", () => { //
+      markers.clearLayers();
       log(`Selection: ${select.value}`);
       loadSightings()
     if (select.value === "") { return; } // if there is no animal remove the layers 
