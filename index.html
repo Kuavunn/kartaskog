@@ -51,7 +51,6 @@
     //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
     async function loadSightings() {
       if (select.value === "") { return; }
-      markers.clearLayers();
       let offset = 0;        // start first
       let done = false;
     
