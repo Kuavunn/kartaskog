@@ -66,7 +66,11 @@
             .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
 
         }
-      
+          for (const s of data.results) {
+          L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(markers)
+            .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
+
+        }
         offset = offset + 300;
         done = data.results.length < 300;
 
