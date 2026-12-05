@@ -79,8 +79,8 @@
           );
           if (aura === select.value) {
             for (const s of data.results) {
-              L.markers([s.decimalLatitude, s.decimalLongitude])
-                .addTo(markers)
+              L.marker([s.decimalLatitude, s.decimalLongitude])
+                .addTo(marker)
                 .bindPopup(
                   `<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`,
                 );
@@ -94,13 +94,13 @@
 
       select.addEventListener("change", () => {
         //
-        markers.clearLayers();
+        marker.clearLayers();
         log(`Selection: ${select.value}`);
         loadSightings();
         if (select.value === "") {
           return;
         } // if there is no animal remove the layers
-        markers.clearLayers();
+        marker.clearLayers();
         // why does this not work as intended?
       });
     </script>
