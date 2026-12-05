@@ -46,6 +46,7 @@
     }
     //select blir vilket djur
     const select = document.querySelector("#animal-select");
+    const theory = select.value
     const markers = L.layerGroup().addTo(map);
 
     //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
@@ -60,15 +61,13 @@
         const response = await fetch(url);
         const data = await response.json();
         console.log("offset", offset, "got", data.results.length, "of", data.count);
-        if (select.value === "") { return; }
-        let offset = 0;        // start first
-        let done = false; 
-        for (const s of data.results) {
+        if (select.value === theory) {
           L.marker([s.decimalLatitude, s.decimalLongitude]).addTo(markers)
           
             .bindPopup(`<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`);
 
         }
+      
         offset = offset + 300;
         done = data.results.length < 300;
 
