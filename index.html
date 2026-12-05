@@ -11,12 +11,8 @@
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     />
     <!-- karta -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">  </script>
     <!-- kartsakscript -->
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
     />
     <link
       rel="stylesheet"
@@ -25,7 +21,6 @@
        <!-- första är kartan det nedan är cluster saken för att få info att clustra  -->
  
     <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster-global.js"></script>
-    </script>
   </head>
 
   <body>
@@ -59,7 +54,7 @@
       }
       //select blir vilket djur
       const select = document.querySelector("#animal-select");
-      const markers = L.MarkerClusterGroup().addTo(map);
+      const marker = new L.MarkerClusterGroup().addTo(map);
 
       //om inget djur om igen annars gör loopen där vi tar kartan med vilket djur och tar saker och lägger ut markers
       async function loadSightings() {
@@ -84,7 +79,7 @@
           );
           if (aura === select.value) {
             for (const s of data.results) {
-              L.marker([s.decimalLatitude, s.decimalLongitude])
+              L.markers([s.decimalLatitude, s.decimalLongitude])
                 .addTo(markers)
                 .bindPopup(
                   `<b>${s.species}</b><br>${(s.eventDate || "okänt datum").replaceAll("T", " ")}`,
